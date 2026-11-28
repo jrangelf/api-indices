@@ -115,7 +115,7 @@ Executar o seguinte comando:
 
 ```bash
 docker exec -i pgsqlapi psql -U postgres -d indices \
-    -v ON_ERROR_STOP=1 --single-transaction \
+    -v ON_ERROR_STOP=1 --single-transaction -f - \
     < pgsqlapi/backup/NOME_DO_ARQUIVO.sql
 ```
 
@@ -142,6 +142,7 @@ Descrição dos argumentos:
 | -v ON_ERROR_STOP=1 | Interrompe a execução caso ocorra um erro SQL. |
 | --single-transaction | Executa a restauração em uma única transação. |
 | < | Redireciona o conteúdo do arquivo SQL para o comando. |
+| -f - | Executa as instruções SQL recebidas pela entrada padrão. |
 
 Não é necessário copiar o arquivo SQL para dentro do container.
 
